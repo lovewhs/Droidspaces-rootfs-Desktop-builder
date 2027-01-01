@@ -185,6 +185,12 @@ RUN if [ "$ENABLE_mesa_ARG" = "true" ]; then \
         fi; \
     fi
 
+# 修复骁龙 8 Gen 2 (SM8550 / Adreno 740) Wayland 花屏、闪黑与旧帧问题
+RUN if [ "$ENABLE_mesa_ARG" = "true" ] && [ "$DISPLAY_BACKEND" = "anland-wayland" ]; then \
+        echo 'FD_DEV_FEATURES=enable_tp_ubwc_flag_hint=1' >> /etc/environment; \
+        echo 'MESA_DRI3_DISABLE_PRESENT_WAIT_FENCE=0' >> /etc/environment; \
+    fi
+
 # 配置桌面会话与可选输入法
 COPY scripts/start/ /tmp/droidspaces-start/
 RUN <<'EOF_RUN'
